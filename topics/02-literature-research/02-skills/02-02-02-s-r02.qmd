@@ -220,6 +220,32 @@ Skrip hanya menunjukkan **kandidat**. Tidak setiap sel kosong layak diteliti; se
 
 > **Peringatan ukuran sampel:** gap yang terlihat dari sedikit paper hanyalah kandidat. Sebelum menulis "belum ada penelitian tentang X", lakukan satu penelusuran tambahan khusus untuk kombinasi yang kosong (mis. kata kunci topik + "experiment"). Dalam uji pengguna artefak ini, penguji menemukan studi eksperimen di luar tiga paper matriksnya, sehingga gap metodologis yang ia temukan perlu dipersempit.
 
+## Contoh nyata: lima paper tervalidasi (C-R01)
+
+Contoh latihan di atas memakai data fiktif. Bagian ini menerapkan prosedur yang sama pada **lima paper nyata** yang identitas dan DOI-nya sudah divalidasi di [K-R02](../01-knowledge/02-01-02-k-r02.qmd) dan isinya sudah dicocokkan dengan teks lengkap pada matriks [C-R01](../04-case-studies/02-04-01-c-r01.qmd). Isi sel di bawah diringkas dari matriks C-R01 ke kolom S-R02; angka dan detail lengkap tetap mengacu ke C-R01 dan teks asli paper.
+
+**Pertanyaan payung:** bagaimana hubungan penggunaan video pendek dengan fungsi atensi mahasiswa?
+
+| kode | tahun | konteks | metode | fokus | temuan | keterbatasan |
+|---|---|---|---|---|---|---|
+| [Xie dkk.](https://doi.org/10.3389/fpsyg.2023.1298361) | 2023 | Mahasiswa, 7 universitas di Tiongkok | Survei potong lintang | Kecanduan video pendek × kontrol atensi (laporan diri) | Kecanduan berkaitan dengan kontrol atensi lebih rendah | Potong lintang, tidak dapat menetapkan sebab-akibat |
+| [Yan dkk.](https://doi.org/10.3389/fnhum.2024.1383913) | 2024 | Dewasa muda (48 peserta) | Korelasional, satu sesi, ANT + EEG | Penggunaan video pendek × jaringan atensi (tugas & EEG) | Satu indeks EEG berkorelasi negatif; ukuran perilaku tidak signifikan | Korelasional satu sesi |
+| [Luo dkk.](https://doi.org/10.3390/bs15081070) | 2025 | Mahasiswa satu universitas di Tiongkok (72 peserta) | Eksperimen acak, paparan 30 menit | Paparan video pendek × perpindahan tugas | Efek utama tidak signifikan; manfaat waktu persiapan hilang pada kelompok video pendek | Sampel kecil, efek jangka pendek, disebut penulis sebagai bukti awal |
+| [Qiu dkk.](https://doi.org/10.3390/bs16112195) | 2026 | Mahasiswi di Tiongkok (898 peserta awal) | Longitudinal tiga gelombang | Ketergantungan video pendek × kesalahan atensi sehari-hari (laporan diri) | Peningkatan ketergantungan diikuti peningkatan kesalahan atensi | Observasional; hanya peserta perempuan |
+| [Wang dkk.](https://doi.org/10.1007/s44202-026-00867-5) | 2026 | Mahasiswa di Tiongkok (512 peserta) | Survei potong lintang | Kecanduan video pendek × kontrol atensi (laporan diri) | Korelasi negatif pada dimensi *focusing*, tidak pada *shifting* | Potong lintang, tidak dapat menetapkan sebab-akibat |
+
+**Membaca matriks secara vertikal:**
+
+- *Kolom konteks:* studi yang lokasinya tercatat di matriks dilakukan di Tiongkok; tidak ada studi pada mahasiswa Indonesia → kandidat **knowledge void**.
+- *Kolom metode:* tiga dari lima studi mengukur atensi dengan kuesioner laporan diri; satu-satunya eksperimen hanya menguji paparan 30 menit → kandidat **methodological gap** (belum ada eksperimen jangka lebih panjang dengan ukuran atensi objektif).
+- *Kolom temuan:* studi berbasis laporan diri konsisten menemukan hubungan negatif, sedangkan ukuran berbasis tugas memberi hasil campuran (Yan: ukuran perilaku tidak signifikan; Luo: efek utama tidak signifikan) → kandidat **evidence gap**.
+
+**Contoh pernyataan gap:**
+
+> *Dari lima studi yang ditinjau, hubungan negatif antara penggunaan video pendek dan atensi konsisten muncul pada ukuran laporan diri (Xie, Qiu, Wang), tetapi tidak konsisten pada ukuran berbasis tugas (Yan, Luo), dan seluruh studi yang lokasinya tercatat dilakukan di Tiongkok. Karena itu, perlu diuji apakah penggunaan video pendek berkaitan dengan kinerja atensi berbasis tugas pada mahasiswa Indonesia.*
+
+Sebelum dipakai dalam tulisan, lakukan penelusuran tambahan untuk kombinasi yang kosong (lihat peringatan ukuran sampel di atas). Lima paper ini dipilih untuk studi kasus, bukan hasil tinjauan sistematis.
+
 ## Troubleshooting dan verifikasi
 
 **Kondisi berhasil**

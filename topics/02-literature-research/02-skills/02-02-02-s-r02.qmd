@@ -255,4 +255,4 @@ Data latihan Studi A–F dan skrip `cari_gap.py` dibuat untuk artefak ini dan di
 - Reviewer dari tim lain: [BUTUH DATA: nama/tim reviewer dan ringkasan komentarnya]
 - Bukti uji: [BUTUH DATA: minimal 2 pengguna di luar Tim 04 mencoba Langkah 1–6; catat waktu penyelesaian dan kendala, tanpa identitas sensitif]
 - Temuan dan revisi: [BUTUH DATA: apa yang diubah setelah review/uji]
-- Tautan PR/Issue: [BUTUH DATA: tautan PR ke repositori kipp-triune-academic-commons]
+- Tautan PR/Issue: [keishaanazla-glitch/kipp-triune-academic-commons#1](https://github.com/keishaanazla-glitch/kipp-triune-academic-commons/pull/1)

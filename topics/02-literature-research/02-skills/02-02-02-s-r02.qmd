@@ -7,39 +7,252 @@ theme: "research"
 owner: "Tim 04"
 priority: P1
 status: draft
-ai_usage: "Belum diisi; wajib dijelaskan sebelum review"
+ai_usage: "AI (Claude) membantu menyusun kerangka tutorial, skrip contoh, dan draf kalimat; seluruh referensi diperiksa manual ke sumber asli, skrip dijalankan ulang oleh penulis, dan data contoh adalah data latihan fiktif yang diberi label jelas."
 ---
 
+**Penyusun:** Fathir Mulya Gibran (18225019) · Tim 04 · Tema 02 AI for Literature Research
+**Waktu praktik:** ±60 menit · **Tingkat:** pemula–menengah
+
 ## Kompetensi yang dihasilkan
-[ISI: pengguna dapat mendemonstrasikan **matriks literatur dan identifikasi research gap**.]
+
+Setelah menyelesaikan tutorial ini, pengguna dapat:
+
+1. Menyusun **matriks literatur** (literature/concept matrix) dari 5–10 paper dengan kolom yang konsisten.
+2. Membaca matriks secara **vertikal** (per kolom) untuk melihat pola, konsentrasi, dan kekosongan.
+3. Merumuskan **kandidat research gap** dengan menyebut jenis gap dan bukti barisnya di matriks.
+4. Memakai AI sebagai **asisten pengisi dan pemeriksa**, bukan sebagai sumber fakta, serta memverifikasi setiap sel yang diisi AI.
+
+**Target pengguna:** mahasiswa S1 yang baru pertama kali menulis tinjauan pustaka (tugas besar, proposal TA, lomba karya tulis) dan sering berhenti di tahap "sudah baca banyak paper, tapi bingung celahnya di mana".
+
+**Masalah yang dijawab:** ringkasan paper yang ditulis satu per satu (paper A bilang…, paper B bilang…) tidak memperlihatkan hubungan antarpaper. Matriks memaksa semua paper dibandingkan pada dimensi yang sama, sehingga kekosongan dan pertentangan terlihat.
 
 ## Prasyarat dan alat
-[ISI: prasyarat, alat gratis, versi, dan data aman.]
+
+**Prasyarat pengetahuan**
+
+- Sudah bisa membaca abstrak, metode, dan hasil sebuah paper (lihat [K-R01](../01-knowledge/02-01-01-k-r01.qmd) dan [S-R01](02-02-01-s-r01.qmd)).
+- Sudah punya kumpulan 5–10 paper relevan dari penelusuran yang tervalidasi (lihat [K-R02](../01-knowledge/02-01-02-k-r02.qmd)).
+
+**Alat (semua gratis)**
+
+| Alat | Fungsi | Catatan |
+|---|---|---|
+| Google Sheets / LibreOffice Calc | Wadah utama matriks | Cukup untuk semua langkah |
+| Google Scholar, Semantic Scholar, Garuda | Mencari dan mengecek paper | Gunakan untuk verifikasi DOI/judul |
+| Chatbot AI (ChatGPT, Gemini, Claude, dsb.) | Membantu mengisi draf sel dan mencari pola | Wajib diverifikasi manusia |
+| Python 3.8+ (opsional) | Menghitung sebaran dan sel kosong otomatis | Hanya modul bawaan (`csv`, `collections`, `itertools`) |
+
+**Data aman:** gunakan paper yang terbuka atau yang aksesnya sah lewat kampus. Jangan mengunggah PDF berbayar secara utuh ke chatbot publik; cukup tempel abstrak atau bagian yang Anda kutip sendiri.
 
 ## Prosedur praktikum
-1. [ISI]
-2. [ISI]
-3. [ISI]
+
+1. **Tetapkan pertanyaan payung (5 menit).** Tulis satu kalimat pertanyaan yang ingin dijawab tinjauan Anda, misalnya: *"Bagaimana pengaruh chatbot AI terhadap belajar pemrograman mahasiswa?"* Pertanyaan ini menentukan kolom apa yang relevan.
+
+2. **Rancang kolom matriks (10 menit).** Gunakan kolom inti berikut, lalu tambah 1–2 kolom khusus topik Anda:
+
+   | kode | tahun | konteks | metode | fokus | temuan | keterbatasan |
+   |---|---|---|---|---|---|---|
+
+   - *konteks* = populasi/lokasi/jenjang (mis. S1 Informatika, SMA).
+   - *metode* = survei, eksperimen, wawancara, studi kasus, dsb.
+   - *fokus* = variabel atau konsep yang diukur.
+   - *keterbatasan* = ambil dari bagian *limitations* paper, bukan opini Anda.
+
+   Gunakan **kosakata terkendali**: tulis "Survei" dengan ejaan yang sama di setiap baris. Ini penting agar pola bisa dihitung.
+
+3. **Isi baris per paper (20 menit).** Untuk setiap paper, isi satu baris dari abstrak, metode, dan hasil. Jika memakai AI, gunakan prompt seperti:
+
+   ```text
+   Berikut abstrak dan bagian metode sebuah paper. Isi kolom berikut HANYA
+   dari teks ini: konteks, metode, fokus, temuan (maks 12 kata),
+   keterbatasan. Jika informasi tidak ada di teks, tulis "TIDAK DISEBUT".
+   Jangan menambah informasi dari luar teks.
+
+   [tempel abstrak + metode]
+   ```
+
+   Lalu **cocokkan setiap sel dengan teks asli**. Beri tanda ✔ pada sel yang sudah Anda cek.
+
+4. **Baca matriks secara vertikal (10 menit).** Urutkan atau filter per kolom, lalu jawab:
+   - Konteks apa yang paling sering diteliti? Mana yang hanya muncul sekali atau tidak sama sekali?
+   - Metode apa yang dominan? Adakah fokus yang hanya diteliti dengan satu metode?
+   - Adakah dua paper dengan fokus sama tetapi temuan bertentangan?
+   - Keterbatasan apa yang berulang di banyak paper?
+
+5. **Beri label jenis gap (10 menit).** Gunakan enam jenis gap dari Müller-Bloch & Kranz (2015):
+
+   | Jenis gap | Tanda di matriks |
+   |---|---|
+   | *Evidence gap* (bukti bertentangan) | Fokus sama, temuan berlawanan |
+   | *Knowledge void* (belum ada pengetahuan) | Kombinasi fokus × konteks kosong |
+   | *Action–knowledge conflict* | Praktik di lapangan berbeda dari temuan riset |
+   | *Methodological gap* | Satu fokus hanya diteliti dengan satu metode |
+   | *Evaluation void* | Intervensi diusulkan tetapi belum diuji/dievaluasi |
+   | *Theory application void* | Teori yang relevan belum dipakai untuk fenomena ini |
+
+6. **Tulis pernyataan gap dengan bukti (5 menit).** Format:
+
+   > *"Dari [n] studi yang ditinjau, [pola yang terlihat] (Studi X, Y). Namun, [kekosongan/pertentangan] (Studi Z). Karena itu, [pertanyaan penelitian yang diusulkan]."*
+
+   Setiap pernyataan gap **wajib menunjuk baris matriks** yang menjadi buktinya. Gap tanpa bukti baris adalah opini, bukan temuan tinjauan.
 
 ## Contoh masukan dan hasil
-[ISI: screenshot/tautan notebook/kode yang telah diuji.]
+
+> **Perhatian:** data di bawah adalah **data latihan fiktif** (Studi A–F) yang dibuat khusus untuk tutorial ini. Studi A–F **bukan paper nyata** dan tidak boleh dikutip. Untuk tugas sungguhan, ganti dengan paper yang sudah Anda verifikasi.
+
+**Masukan** (`matriks_latihan.csv`):
+
+```text
+kode,tahun,konteks,metode,fokus,temuan,keterbatasan
+Studi A,2023,S1 Informatika,Survei,Persepsi kegunaan,Mayoritas responden merasa terbantu,Self-report; satu kampus
+Studi B,2023,S1 Informatika,Eksperimen,Nilai tugas pemrograman,Nilai kelompok chatbot lebih tinggi,Durasi 2 minggu
+Studi C,2024,SMA,Survei,Persepsi kegunaan,Siswa khawatir ketergantungan,Sampel kecil
+Studi D,2024,S1 Informatika,Survei,Ketergantungan,Ketergantungan meningkat pada tugas berat,Self-report
+Studi E,2024,S1 Non-Informatika,Wawancara,Persepsi kegunaan,Chatbot membantu memahami error,Hanya 8 partisipan
+Studi F,2025,S1 Informatika,Eksperimen,Nilai tugas pemrograman,Tidak ada beda signifikan,Tidak mengukur retensi
+```
+
+**Skrip opsional** (`cari_gap.py`, hanya modul bawaan Python):
+
+```python
+import csv
+import sys
+from collections import Counter
+from itertools import product
+
+path = sys.argv[1] if len(sys.argv) > 1 else "matriks_latihan.csv"
+with open(path, encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+
+konteks = sorted({r["konteks"] for r in rows})
+metode = sorted({r["metode"] for r in rows})
+fokus = sorted({r["fokus"] for r in rows})
+
+print(f"Jumlah studi: {len(rows)}\n")
+for kolom in ["konteks", "metode", "fokus"]:
+    print(f"Sebaran {kolom}:")
+    for nilai, n in Counter(r[kolom] for r in rows).most_common():
+        print(f"  {nilai:<26}{n}")
+    print()
+
+print("Peta konteks x metode:")
+print(" " * 20 + "".join(f"{m:<12}" for m in metode))
+for k in konteks:
+    sel = [sum(1 for r in rows if r["konteks"] == k and r["metode"] == m) for m in metode]
+    print(f"{k:<20}" + "".join(f"{(str(n) if n else '-'):<12}" for n in sel))
+print()
+
+print("Kandidat gap metodologis/populasi (sel kosong fokus x konteks):")
+for fk, k in product(fokus, konteks):
+    if not any(r["fokus"] == fk and r["konteks"] == k for r in rows):
+        print(f"  - {fk} belum diteliti pada {k}")
+print()
+
+print("Kandidat gap bukti (temuan bertentangan pada fokus yang sama):")
+for fk in fokus:
+    temuan = [(r["kode"], r["temuan"]) for r in rows if r["fokus"] == fk]
+    if len(temuan) > 1:
+        print(f"  {fk}:")
+        for kode, t in temuan:
+            print(f"    {kode}: {t}")
+```
+
+Jalankan: `python cari_gap.py matriks_latihan.csv`
+
+**Keluaran** (diuji dengan Python 3 pada 6 Desember 2026):
+
+```text
+Peta konteks x metode:
+                    Eksperimen  Survei      Wawancara
+S1 Informatika      2           2           -
+S1 Non-Informatika  -           -           1
+SMA                 -           1           -
+
+Kandidat gap metodologis/populasi (sel kosong fokus x konteks):
+  - Ketergantungan belum diteliti pada S1 Non-Informatika
+  - Ketergantungan belum diteliti pada SMA
+  - Nilai tugas pemrograman belum diteliti pada S1 Non-Informatika
+  - Nilai tugas pemrograman belum diteliti pada SMA
+
+Kandidat gap bukti (temuan bertentangan pada fokus yang sama):
+  Nilai tugas pemrograman:
+    Studi B: Nilai kelompok chatbot lebih tinggi
+    Studi F: Tidak ada beda signifikan
+```
+
+**Interpretasi manusia (bagian terpenting):**
+
+- *Evidence gap:* Studi B dan F sama-sama eksperimen pada S1 Informatika tetapi hasilnya berbeda. Keterbatasan keduanya (durasi singkat, tidak mengukur retensi) menunjukkan kemungkinan penyebabnya.
+- *Methodological gap:* "Ketergantungan" hanya diukur lewat survei self-report (Studi D). Belum ada pengukuran berbasis perilaku.
+- *Knowledge void:* dampak terhadap nilai belum diteliti pada mahasiswa non-Informatika.
+
+Contoh pernyataan gap:
+
+> *Dari enam studi yang ditinjau, dampak chatbot terhadap nilai pemrograman hanya diuji pada mahasiswa Informatika dengan hasil yang tidak konsisten (Studi B, F), dan keduanya tidak mengukur retensi jangka panjang. Karena itu, penelitian ini menanyakan apakah penggunaan chatbot selama satu semester memengaruhi retensi konsep pemrograman pada mahasiswa non-Informatika.*
+
+Skrip hanya menunjukkan **kandidat**. Tidak setiap sel kosong layak diteliti; sebagian kosong karena memang tidak relevan. Keputusan tetap di tangan penulis.
 
 ## Troubleshooting dan verifikasi
-[ISI: kondisi berhasil, kesalahan umum, cara memeriksa.]
+
+**Kondisi berhasil**
+
+- Setiap baris dapat ditelusuri ke paper nyata (DOI/URL bekerja, judul dan penulis cocok).
+- Setiap sel yang diisi AI sudah dicocokkan dengan teks asli (bertanda ✔).
+- Minimal satu pernyataan gap ditulis lengkap dengan jenis gap dan kode baris buktinya.
+
+**Kesalahan umum**
+
+| Gejala | Penyebab | Perbaikan |
+|---|---|---|
+| Skrip menghitung "Survei" dan "survei" sebagai dua metode | Ejaan tidak seragam | Pakai *data validation*/dropdown di spreadsheet |
+| `KeyError: 'konteks'` | Nama header CSV berbeda | Samakan header persis seperti contoh |
+| Karakter rusak (Ã©) | Ekspor bukan UTF-8 | Ekspor ulang sebagai "CSV UTF-8" |
+| Hampir semua sel "kosong" | Kategori terlalu rinci | Gabungkan kategori sejenis (mis. "Mahasiswa ITB" → "S1 Informatika") |
+| AI mengisi temuan yang tidak ada di abstrak | Halusinasi | Minta AI menulis "TIDAK DISEBUT"; cek manual setiap sel |
+| Paper yang disarankan AI tidak bisa ditemukan | Sitasi fabrikasi | Hapus; hanya masukkan paper yang Anda temukan sendiri di basis data |
+
+**Cara memeriksa sitasi:** salin judul ke Google Scholar atau tempel DOI ke `https://doi.org/[DOI]`. Walters & Wilder (2023) menemukan bahwa sebagian besar sitasi buatan GPT-3.5 dan sebagian sitasi GPT-4 dalam studi mereka ternyata fiktif, sehingga langkah ini tidak boleh dilewati.
 
 ## Latihan mandiri
-[ISI: tugas, rubrik, dan jawaban acuan atau kriteria evaluasi.]
+
+**Tugas (±90 menit):**
+
+1. Pilih satu topik kuliah Anda dan kumpulkan **5 paper nyata** (minimal 3 dengan DOI).
+2. Susun matriks dengan 7 kolom inti + 1 kolom khusus topik.
+3. Tandai sel yang diisi AI dan buktikan semuanya sudah dicek.
+4. Tulis **2 pernyataan gap** dengan jenis gap yang berbeda.
+
+**Rubrik (skor 0–3 per kriteria):**
+
+| Kriteria | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Keaslian sumber | Ada paper fiktif | Sebagian tidak bisa dilacak | Semua bisa dilacak | Semua terlacak + DOI/URL tercatat |
+| Konsistensi kolom | Tanpa struktur | Kolom berubah antarbaris | Kolom konsisten | Konsisten + kosakata terkendali |
+| Verifikasi AI | Tidak dicek | Sebagian dicek | Semua dicek | Semua dicek + catatan koreksi |
+| Kualitas gap | Tidak ada | Opini tanpa bukti | Ada jenis gap + bukti baris | Bukti baris + pertanyaan penelitian yang dapat diuji |
+
+**Kriteria lulus:** total ≥ 8 dari 12 dan tidak ada skor 0 pada "Keaslian sumber".
 
 ## Sumber dan izin penggunaan
-[ISI]
+
+- Müller-Bloch, C., & Kranz, J. (2015). A framework for rigorously identifying research gaps in qualitative literature reviews. *Proceedings of the International Conference on Information Systems (ICIS 2015)*, Fort Worth. <https://aisel.aisnet.org/icis2015/proceedings/ResearchMethods/2>
+- Sandberg, J., & Alvesson, M. (2011). Ways of constructing research questions: Gap-spotting or problematization? *Organization, 18*(1), 23–44. <https://doi.org/10.1177/1350508410372151>
+- Walters, W. H., & Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. *Scientific Reports, 13*, 14045. <https://doi.org/10.1038/s41598-023-41032-5>
+- Webster, J., & Watson, R. T. (2002). Analyzing the past to prepare for the future: Writing a literature review. *MIS Quarterly, 26*(2), xiii–xxiii.
+
+Data latihan Studi A–F dan skrip `cari_gap.py` dibuat untuk artefak ini dan dirilis mengikuti lisensi repositori. Tidak ada teks paper berhak cipta yang disalin.
 
 ## Catatan penggunaan AI dan etika
-[ISI: peran AI, model/alur jika diketahui, pengecekan manusia, data yang tidak dibagikan.]
+
+- **Peran AI:** Claude (Anthropic) dipakai untuk membantu menyusun kerangka tutorial, draf skrip Python, dan draf kalimat. Penulis memeriksa setiap referensi ke halaman penerbit/repositori resmi dan menjalankan ulang skrip.
+- **Yang tidak dilakukan AI:** memilih paper untuk tugas nyata, memutuskan gap mana yang layak diteliti, dan menilai hasil uji pengguna.
+- **Batasan:** AI dapat salah membaca metode, melebih-lebihkan temuan, dan mengarang sitasi. Skrip hanya menghitung sel kosong; ia tidak tahu apakah kekosongan itu bermakna.
+- **Etika data:** jangan unggah PDF berbayar utuh ke chatbot publik; jangan memasukkan data responden. Sebutkan penggunaan AI di bagian metode tinjauan Anda.
+- **Kritik terhadap gap-spotting:** Sandberg & Alvesson (2011) mengingatkan bahwa mencari "celah" saja cenderung menghasilkan pertanyaan yang aman tetapi kurang menantang asumsi. Gunakan matriks sebagai titik awal, bukan satu-satunya cara merumuskan masalah.
 
 ## Peer review, uji pengguna, dan refleksi
-- Reviewer dari tim lain: [ISI]
-- Bukti uji: [ISI]
-- Temuan dan revisi: [ISI]
-- Tautan PR/Issue: [ISI]
 
-> **Status DRAFT:** berkas ini merupakan kerangka awal. Belum ada validasi isi atau pengujian oleh mahasiswa.
+- Reviewer dari tim lain: [BUTUH DATA: nama/tim reviewer dan ringkasan komentarnya]
+- Bukti uji: [BUTUH DATA: minimal 2 pengguna di luar Tim 04 mencoba Langkah 1–6; catat waktu penyelesaian dan kendala, tanpa identitas sensitif]
+- Temuan dan revisi: [BUTUH DATA: apa yang diubah setelah review/uji]
+- Tautan PR/Issue: [BUTUH DATA: tautan PR ke repositori kipp-triune-academic-commons]

@@ -91,11 +91,36 @@ Setelah menyelesaikan tutorial ini, pengguna dapat:
    | *Evaluation void* | Intervensi diusulkan tetapi belum diuji/dievaluasi |
    | *Theory application void* | Teori yang relevan belum dipakai untuk fenomena ini |
 
+   **Cara membedakan tiga jenis yang paling sering tertukar:** lihat kolom mana yang memperlihatkan polanya.
+
+   | Jika polanya terlihat di… | Jenis gap | Contoh |
+   |---|---|---|
+   | kolom **temuan** (fokus sama, hasil berlawanan) | *Evidence gap* | Studi B: nilai naik; Studi F: tidak ada beda |
+   | kolom **konteks** (populasi/lokasi belum diteliti) | *Knowledge void* | Semua studi di luar Indonesia |
+   | kolom **metode** (fokus hanya diteliti dengan satu metode) | *Methodological gap* | Semua studi memakai survei persepsi |
+
+   Jika paper memakai metode berbeda-beda tetapi semuanya di luar konteks Anda, itu *knowledge void*, bukan *methodological gap*. Satu matriks boleh memuat lebih dari satu jenis gap.
+
 6. **Tulis pernyataan gap dengan bukti (5 menit).** Format:
 
    > *"Dari [n] studi yang ditinjau, [pola yang terlihat] (Studi X, Y). Namun, [kekosongan/pertentangan] (Studi Z). Karena itu, [pertanyaan penelitian yang diusulkan]."*
 
    Setiap pernyataan gap **wajib menunjuk baris matriks** yang menjadi buktinya. Gap tanpa bukti baris adalah opini, bukan temuan tinjauan.
+
+   | Kurang tepat | Lebih tepat |
+   |---|---|
+   | "Belum ada penelitian tentang ChatGPT di Indonesia." | "Dari dua studi yang ditinjau, keduanya meneliti mahasiswa di luar Indonesia (Studi A, B). Karena itu, perlu diteliti apakah temuan serupa berlaku pada mahasiswa pemrograman di Indonesia." |
+   | Klaim mutlak, tanpa jumlah studi dan tanpa kode baris | Menyebut jumlah studi, menunjuk baris, dan membatasi klaim pada literatur yang ditinjau |
+
+   **Di mana mencari isi tiap kolom dalam paper:**
+
+   | Kolom | Bagian paper |
+   |---|---|
+   | konteks | *Abstract*, *Method* (Participants/Setting) |
+   | metode | *Method* |
+   | fokus | *Abstract*, *Introduction* (tujuan/pertanyaan penelitian) |
+   | temuan | *Abstract*, *Results* |
+   | keterbatasan | *Limitations* atau akhir *Discussion*, jangan dari asumsi pembaca |
 
 ## Contoh masukan dan hasil
 
@@ -258,10 +283,14 @@ Data latihan Studi A–F dan skrip `cari_gap.py` dibuat untuk artefak ini dan di
 - Reviewer dari tim lain: [BUTUH DATA: nama/tim reviewer dan ringkasan komentarnya]
 - Bukti uji:
   - **U01** (mahasiswa Tim 05/06, menguji ringkasan Langkah 1–6, mengerjakan dengan bantuan Claude dan menyatakannya): menyusun matriks 3 paper ber-DOI (10.1371/journal.pone.0315011; 10.1007/s44217-024-00126-6; 10.3389/fpsyg.2023.1285392) dan menulis satu pernyataan *methodological gap*: ketiga studi hanya memakai survei/persepsi tanpa ukuran hasil belajar objektif. Tanpa melihat tabel, U01 dapat menjelaskan gap dan alasannya (kolom metode seluruhnya survei). Karena dikerjakan berbantuan AI, waktu pengerjaan U01 tidak dipakai sebagai ukuran waktu manusia.
-  - **U02:** [BUTUH DATA]
+  - **U02** (mahasiswa di luar Tim 04, menguji ringkasan Langkah 1–6): mengerjakan seluruh langkah dengan 2 paper tentang ChatGPT dalam pembelajaran Python dan Java, ±15–20 menit. U02 menemukan *knowledge void* (kedua studi meneliti mahasiswa di luar Indonesia) dan menulis pernyataan gap untuk konteks mahasiswa pemrograman di Indonesia. Tanpa melihat matriks, U02 dapat menjelaskan gap dan alasannya.
 - Temuan dan revisi:
   - Kolom keterbatasan terisi "TIDAK DISEBUT" pada ketiga paper U01 karena prompt hanya meminta abstrak + metode → prompt Langkah 3 kini meminta bagian *limitations* juga.
   - Pesan undangan uji menyebut 15 menit, padahal jumlah durasi Langkah 1–6 adalah 60 menit → header kini memisahkan waktu praktik penuh (±60 menit) dan versi coba cepat (±25 menit).
   - U01 menemukan studi eksperimen di luar matriksnya → ditambahkan peringatan ukuran sampel dan langkah penelusuran tambahan sebelum menyatakan gap.
+  - U02 kesulitan membedakan *knowledge void* dan *methodological gap* → ditambahkan tabel "lihat kolom mana" untuk membedakan ketiga jenis gap.
+  - U02 meminta contoh kalimat gap yang benar dan kurang tepat → ditambahkan tabel perbandingan di Langkah 6.
+  - U02 meminta contoh cara mengambil informasi dari tiap bagian paper → ditambahkan tabel kolom matriks vs bagian paper.
+  - U02 meminta contoh matriks terisi dan penegasan bahwa AI hanya membantu mengekstrak → keduanya sudah ada di artefak lengkap (bagian Contoh masukan dan hasil, serta Langkah 3), tetapi tidak termuat dalam ringkasan yang diuji. Ringkasan untuk penguji berikutnya perlu menyertakan keduanya.
   - U01 melaporkan sisa penanda `[ISI]` di Prosedur praktikum. Pengecekan menunjukkan berkas final tidak memuat `[ISI]`; yang terlihat adalah baris kerangka lama yang ditandai terhapus (merah) pada tampilan *Files changed* PR. Tidak ada perubahan berkas; undangan uji berikutnya menyarankan membuka tampilan berkas (*View file*), bukan tampilan diff.
 - Tautan PR/Issue: [keishaanazla-glitch/kipp-triune-academic-commons#1](https://github.com/keishaanazla-glitch/kipp-triune-academic-commons/pull/1)

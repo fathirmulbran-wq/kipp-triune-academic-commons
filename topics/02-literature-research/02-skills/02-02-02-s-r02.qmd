@@ -11,7 +11,7 @@ ai_usage: "AI (Claude) membantu menyusun kerangka tutorial, skrip contoh, dan dr
 ---
 
 **Penyusun:** Fathir Mulya Gibran (18225019) · Tim 04 · Tema 02 AI for Literature Research
-**Waktu praktik:** ±60 menit · **Tingkat:** pemula–menengah
+**Waktu praktik:** ±60 menit untuk 5–10 paper (versi coba cepat dengan 2–3 paper: ±25 menit) · **Tingkat:** pemula–menengah
 
 ## Kompetensi yang dihasilkan
 
@@ -60,15 +60,16 @@ Setelah menyelesaikan tutorial ini, pengguna dapat:
 
    Gunakan **kosakata terkendali**: tulis "Survei" dengan ejaan yang sama di setiap baris. Ini penting agar pola bisa dihitung.
 
-3. **Isi baris per paper (20 menit).** Untuk setiap paper, isi satu baris dari abstrak, metode, dan hasil. Jika memakai AI, gunakan prompt seperti:
+3. **Isi baris per paper (20 menit).** Untuk setiap paper, isi satu baris dari abstrak, metode, hasil, dan bagian keterbatasan (biasanya berjudul *Limitations* atau berada di akhir *Discussion*). Abstrak saja hampir tidak pernah menyebut keterbatasan. Jika memakai AI, gunakan prompt seperti:
 
    ```text
-   Berikut abstrak dan bagian metode sebuah paper. Isi kolom berikut HANYA
+   Berikut abstrak, bagian metode, dan bagian keterbatasan (limitations)
+   sebuah paper. Isi kolom berikut HANYA
    dari teks ini: konteks, metode, fokus, temuan (maks 12 kata),
    keterbatasan. Jika informasi tidak ada di teks, tulis "TIDAK DISEBUT".
    Jangan menambah informasi dari luar teks.
 
-   [tempel abstrak + metode]
+   [tempel abstrak + metode + limitations]
    ```
 
    Lalu **cocokkan setiap sel dengan teks asli**. Beri tanda ✔ pada sel yang sudah Anda cek.
@@ -192,6 +193,8 @@ Contoh pernyataan gap:
 
 Skrip hanya menunjukkan **kandidat**. Tidak setiap sel kosong layak diteliti; sebagian kosong karena memang tidak relevan. Keputusan tetap di tangan penulis.
 
+> **Peringatan ukuran sampel:** gap yang terlihat dari sedikit paper hanyalah kandidat. Sebelum menulis "belum ada penelitian tentang X", lakukan satu penelusuran tambahan khusus untuk kombinasi yang kosong (mis. kata kunci topik + "experiment"). Dalam uji pengguna artefak ini, penguji menemukan studi eksperimen di luar tiga paper matriksnya, sehingga gap metodologis yang ia temukan perlu dipersempit.
+
 ## Troubleshooting dan verifikasi
 
 **Kondisi berhasil**
@@ -253,6 +256,12 @@ Data latihan Studi A–F dan skrip `cari_gap.py` dibuat untuk artefak ini dan di
 ## Peer review, uji pengguna, dan refleksi
 
 - Reviewer dari tim lain: [BUTUH DATA: nama/tim reviewer dan ringkasan komentarnya]
-- Bukti uji: [BUTUH DATA: minimal 2 pengguna di luar Tim 04 mencoba Langkah 1–6; catat waktu penyelesaian dan kendala, tanpa identitas sensitif]
-- Temuan dan revisi: [BUTUH DATA: apa yang diubah setelah review/uji]
+- Bukti uji:
+  - **U01** (mahasiswa Tim 05/06, menguji ringkasan Langkah 1–6, mengerjakan dengan bantuan Claude dan menyatakannya): menyusun matriks 3 paper ber-DOI (10.1371/journal.pone.0315011; 10.1007/s44217-024-00126-6; 10.3389/fpsyg.2023.1285392) dan menulis satu pernyataan *methodological gap*: ketiga studi hanya memakai survei/persepsi tanpa ukuran hasil belajar objektif. Tanpa melihat tabel, U01 dapat menjelaskan gap dan alasannya (kolom metode seluruhnya survei). Karena dikerjakan berbantuan AI, waktu pengerjaan U01 tidak dipakai sebagai ukuran waktu manusia.
+  - **U02:** [BUTUH DATA]
+- Temuan dan revisi:
+  - Kolom keterbatasan terisi "TIDAK DISEBUT" pada ketiga paper U01 karena prompt hanya meminta abstrak + metode → prompt Langkah 3 kini meminta bagian *limitations* juga.
+  - Pesan undangan uji menyebut 15 menit, padahal jumlah durasi Langkah 1–6 adalah 60 menit → header kini memisahkan waktu praktik penuh (±60 menit) dan versi coba cepat (±25 menit).
+  - U01 menemukan studi eksperimen di luar matriksnya → ditambahkan peringatan ukuran sampel dan langkah penelusuran tambahan sebelum menyatakan gap.
+  - U01 melaporkan sisa penanda `[ISI]` di Prosedur praktikum. Pengecekan menunjukkan berkas final tidak memuat `[ISI]`; yang terlihat adalah baris kerangka lama yang ditandai terhapus (merah) pada tampilan *Files changed* PR. Tidak ada perubahan berkas; undangan uji berikutnya menyarankan membuka tampilan berkas (*View file*), bukan tampilan diff.
 - Tautan PR/Issue: [keishaanazla-glitch/kipp-triune-academic-commons#1](https://github.com/keishaanazla-glitch/kipp-triune-academic-commons/pull/1)

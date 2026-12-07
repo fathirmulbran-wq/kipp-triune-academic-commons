@@ -168,13 +168,13 @@ for k in konteks:
     print(f"{k:<20}" + "".join(f"{(str(n) if n else '-'):<12}" for n in sel))
 print()
 
-print("Kandidat gap metodologis/populasi (sel kosong fokus x konteks):")
+print("Kandidat knowledge void (sel kosong fokus x konteks):")
 for fk, k in product(fokus, konteks):
     if not any(r["fokus"] == fk and r["konteks"] == k for r in rows):
         print(f"  - {fk} belum diteliti pada {k}")
 print()
 
-print("Kandidat gap bukti (temuan bertentangan pada fokus yang sama):")
+print("Fokus yang diteliti lebih dari satu studi (cek manual apakah temuannya bertentangan):")
 for fk in fokus:
     temuan = [(r["kode"], r["temuan"]) for r in rows if r["fokus"] == fk]
     if len(temuan) > 1:
@@ -185,31 +185,52 @@ for fk in fokus:
 
 Jalankan: `python cari_gap.py matriks_latihan.csv`
 
-**Keluaran** (diuji dengan Python 3 pada 6 Desember 2026):
+**Keluaran lengkap** (diuji ulang dengan Python 3 pada 7 Desember 2026):
 
 ```text
+Jumlah studi: 6
+
+Sebaran konteks:
+  S1 Informatika            4
+  SMA                       1
+  S1 Non-Informatika        1
+
+Sebaran metode:
+  Survei                    3
+  Eksperimen                2
+  Wawancara                 1
+
+Sebaran fokus:
+  Persepsi kegunaan         3
+  Nilai tugas pemrograman   2
+  Ketergantungan            1
+
 Peta konteks x metode:
                     Eksperimen  Survei      Wawancara
 S1 Informatika      2           2           -
 S1 Non-Informatika  -           -           1
 SMA                 -           1           -
 
-Kandidat gap metodologis/populasi (sel kosong fokus x konteks):
+Kandidat knowledge void (sel kosong fokus x konteks):
   - Ketergantungan belum diteliti pada S1 Non-Informatika
   - Ketergantungan belum diteliti pada SMA
   - Nilai tugas pemrograman belum diteliti pada S1 Non-Informatika
   - Nilai tugas pemrograman belum diteliti pada SMA
 
-Kandidat gap bukti (temuan bertentangan pada fokus yang sama):
+Fokus yang diteliti lebih dari satu studi (cek manual apakah temuannya bertentangan):
   Nilai tugas pemrograman:
     Studi B: Nilai kelompok chatbot lebih tinggi
     Studi F: Tidak ada beda signifikan
+  Persepsi kegunaan:
+    Studi A: Mayoritas responden merasa terbantu
+    Studi C: Siswa khawatir ketergantungan
+    Studi E: Chatbot membantu memahami error
 ```
 
 **Interpretasi manusia (bagian terpenting):**
 
-- *Evidence gap:* Studi B dan F sama-sama eksperimen pada S1 Informatika tetapi hasilnya berbeda. Keterbatasan keduanya (durasi singkat, tidak mengukur retensi) menunjukkan kemungkinan penyebabnya.
-- *Methodological gap:* "Ketergantungan" hanya diukur lewat survei self-report (Studi D). Belum ada pengukuran berbasis perilaku.
+- *Evidence gap:* skrip hanya mengelompokkan fokus yang diteliti lebih dari satu studi; manusia yang memutuskan apakah temuannya benar-benar bertentangan. Pada "Nilai tugas pemrograman", Studi B dan F sama-sama eksperimen pada S1 Informatika tetapi hasilnya berbeda, jadi ini pertentangan. Pada "Persepsi kegunaan", temuan Studi A, C, dan E berbeda sudut pandang tetapi tidak saling membantah, jadi bukan *evidence gap*. Keterbatasan keduanya (durasi singkat, tidak mengukur retensi) menunjukkan kemungkinan penyebabnya.
+- *Methodological gap* (kandidat lemah): "Ketergantungan" hanya diukur lewat survei self-report, tetapi buktinya baru satu studi (Studi D). Dengan n = 1, ini belum cukup untuk menyatakan pola; perlu penelusuran tambahan sebelum dipakai.
 - *Knowledge void:* dampak terhadap nilai belum diteliti pada mahasiswa non-Informatika.
 
 Contoh pernyataan gap:
@@ -261,7 +282,7 @@ Sebelum dipakai dalam tulisan, lakukan penelusuran tambahan untuk kombinasi yang
 | Skrip menghitung "Survei" dan "survei" sebagai dua metode | Ejaan tidak seragam | Pakai *data validation*/dropdown di spreadsheet |
 | `KeyError: 'konteks'` | Nama header CSV berbeda | Samakan header persis seperti contoh |
 | Karakter rusak (Ã©) | Ekspor bukan UTF-8 | Ekspor ulang sebagai "CSV UTF-8" |
-| Hampir semua sel "kosong" | Kategori terlalu rinci | Gabungkan kategori sejenis (mis. "Mahasiswa ITB" → "S1 Informatika") |
+| Hampir semua sel "kosong" | Kategori terlalu rinci | Gabungkan kategori pada tingkat yang sama (mis. "S1 Informatika ITB" dan "S1 Informatika UI" → "S1 Informatika") |
 | AI mengisi temuan yang tidak ada di abstrak | Halusinasi | Minta AI menulis "TIDAK DISEBUT"; cek manual setiap sel |
 | Paper yang disarankan AI tidak bisa ditemukan | Sitasi fabrikasi | Hapus; hanya masukkan paper yang Anda temukan sendiri di basis data |
 
@@ -292,7 +313,7 @@ Sebelum dipakai dalam tulisan, lakukan penelusuran tambahan untuk kombinasi yang
 - Müller-Bloch, C., & Kranz, J. (2015). A framework for rigorously identifying research gaps in qualitative literature reviews. *Proceedings of the International Conference on Information Systems (ICIS 2015)*, Fort Worth. <https://aisel.aisnet.org/icis2015/proceedings/ResearchMethods/2>
 - Sandberg, J., & Alvesson, M. (2011). Ways of constructing research questions: Gap-spotting or problematization? *Organization, 18*(1), 23–44. <https://doi.org/10.1177/1350508410372151>
 - Walters, W. H., & Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. *Scientific Reports, 13*, 14045. <https://doi.org/10.1038/s41598-023-41032-5>
-- Webster, J., & Watson, R. T. (2002). Analyzing the past to prepare for the future: Writing a literature review. *MIS Quarterly, 26*(2), xiii–xxiii.
+- Webster, J., & Watson, R. T. (2002). Analyzing the past to prepare for the future: Writing a literature review. *MIS Quarterly, 26*(2), xiii–xxiii. <https://www.jstor.org/stable/4132319>
 
 Data latihan Studi A–F dan skrip `cari_gap.py` dibuat untuk artefak ini dan dirilis mengikuti lisensi repositori. Tidak ada teks paper berhak cipta yang disalin.
 
@@ -306,7 +327,7 @@ Data latihan Studi A–F dan skrip `cari_gap.py` dibuat untuk artefak ini dan di
 
 ## Peer review, uji pengguna, dan refleksi
 
-- Reviewer dari tim lain: [BUTUH DATA: nama/tim reviewer dan ringkasan komentarnya]
+- Reviewer dari tim lain: Tim 11 (Tema 06), review di PR #1 pada 7 Desember 2026. Reviewer menjalankan ulang `cari_gap.py` pada data latihan dan menilai tutorial sudah dapat dipakai, dengan catatan: blok keluaran tidak lengkap, label "temuan bertentangan" pada skrip menyesatkan, penamaan gap pada skrip tidak konsisten dengan tabel tutorial, contoh troubleshooting mencampur institusi dan program studi, contoh *methodological gap* hanya bersandar pada satu studi, dan referensi Webster & Watson belum bertautan.
 - Bukti uji:
   - **U01** (mahasiswa Tim 05, menguji ringkasan Langkah 1–6, mengerjakan dengan bantuan Claude dan menyatakannya): menyusun matriks 3 paper ber-DOI (10.1371/journal.pone.0315011; 10.1007/s44217-024-00126-6; 10.3389/fpsyg.2023.1285392) dan menulis satu pernyataan *methodological gap*: ketiga studi hanya memakai survei/persepsi tanpa ukuran hasil belajar objektif. Tanpa melihat tabel, U01 dapat menjelaskan gap dan alasannya (kolom metode seluruhnya survei). Karena dikerjakan berbantuan AI, waktu pengerjaan U01 tidak dipakai sebagai ukuran waktu manusia.
   - **U02** (mahasiswa Tim 09, menguji ringkasan Langkah 1–6): mengerjakan seluruh langkah dengan 2 paper tentang ChatGPT dalam pembelajaran Python dan Java, ±15–20 menit. U02 menemukan *knowledge void* (kedua studi meneliti mahasiswa di luar Indonesia) dan menulis pernyataan gap untuk konteks mahasiswa pemrograman di Indonesia. Tanpa melihat matriks, U02 dapat menjelaskan gap dan alasannya.
@@ -319,5 +340,11 @@ Data latihan Studi A–F dan skrip `cari_gap.py` dibuat untuk artefak ini dan di
   - U02 meminta contoh cara mengambil informasi dari tiap bagian paper → ditambahkan tabel kolom matriks vs bagian paper.
   - U02 meminta contoh matriks terisi dan penegasan bahwa AI hanya membantu mengekstrak → keduanya sudah ada di artefak lengkap (bagian Contoh masukan dan hasil, serta Langkah 3), tetapi tidak termuat dalam ringkasan yang diuji. Ringkasan untuk penguji berikutnya perlu menyertakan keduanya.
   - U01 melaporkan sisa penanda `[ISI]` di Prosedur praktikum. Pengecekan menunjukkan berkas final tidak memuat `[ISI]`; yang terlihat adalah baris kerangka lama yang ditandai terhapus (merah) pada tampilan *Files changed* PR. Tidak ada perubahan berkas; undangan uji berikutnya menyarankan membuka tampilan berkas (*View file*), bukan tampilan diff.
+  - Review Tim 11: blok keluaran hanya sebagian → diganti keluaran lengkap hasil uji ulang.
+  - Review Tim 11: skrip menyebut setiap fokus dengan lebih dari satu studi sebagai "temuan bertentangan" → label skrip diganti menjadi "fokus yang diteliti lebih dari satu studi (cek manual)", dan interpretasi kini menunjukkan contoh yang bertentangan (Studi B, F) dan yang tidak (Studi A, C, E).
+  - Review Tim 11: skrip menamai sel kosong fokus × konteks sebagai "gap metodologis/populasi" → diganti "kandidat knowledge void" agar sesuai tabel Langkah 5.
+  - Review Tim 11: contoh troubleshooting "Mahasiswa ITB" → "S1 Informatika" mencampur institusi dan program studi → diganti contoh penggabungan pada tingkat yang sama.
+  - Review Tim 11: contoh *methodological gap* hanya bersandar pada satu studi → ditandai sebagai kandidat lemah (n = 1).
+  - Review Tim 11: referensi Webster & Watson (2002) belum bertautan → ditambah tautan JSTOR.
 - Refleksi penyusun (Fathir): Panduan yang terlihat jelas bagi pembuatnya belum tentu mudah dipahami pengguna, terutama saat mereka harus membedakan jenis research gap dan memvalidasi informasi dari paper. Perubahan yang paling penting adalah penambahan contoh matriks literatur yang sudah terisi beserta contoh klasifikasi research gap, karena membantu pengguna memahami hasil yang diharapkan. Jika mengulang dari awal, saya akan lebih dulu mencoba tutorial dengan beberapa paper yang berbeda dan meminta orang lain mengujinya sejak tahap awal agar bagian yang membingungkan bisa diketahui lebih cepat.
 - Tautan PR/Issue: [keishaanazla-glitch/kipp-triune-academic-commons#1](https://github.com/keishaanazla-glitch/kipp-triune-academic-commons/pull/1)
